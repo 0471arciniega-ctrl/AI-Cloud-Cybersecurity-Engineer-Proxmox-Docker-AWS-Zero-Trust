@@ -1,0 +1,18 @@
+# One container per website. Each binds to localhost only; nginx on the host routes
+# by hostname and cloudflared publishes nginx through the tunnel.
+services:
+  site-a:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:8081:80"]
+    volumes: ["./site-a/dist:/usr/share/nginx/html:ro"]
+  site-b:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:8082:80"]
+    volumes: ["./site-b/dist:/usr/share/nginx/html:ro"]
+  spare:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:8083:80"]
+    volumes: ["./spare:/usr/share/nginx/html:ro"]
