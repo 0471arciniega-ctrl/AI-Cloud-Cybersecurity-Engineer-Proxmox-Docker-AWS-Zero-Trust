@@ -54,7 +54,7 @@ publishing, and AI agents that help me operate it all.
 
 ## Roadmap
 
-The full plan, phase by phase, is in **[ROADMAP.md](ROADMAP.md)**. Highlights:
+The full plan, built around my **AI Room** (4 computers working as a team of AI agents), is in **[ROADMAP.md](ROADMAP.md)**. Highlights:
 
 - [x] Debian server with Docker and Cloudflare Tunnel
 - [x] n8n self-hosted behind the tunnel
@@ -64,6 +64,7 @@ The full plan, phase by phase, is in **[ROADMAP.md](ROADMAP.md)**. Highlights:
 - [ ] Proxmox node on a wired link (needs a switch near the modem)
 - [ ] Windows 11 VM in virt-manager
 - [ ] Cloudflare Access in front of n8n and every admin tool
-- [ ] Hermes Agent managing my 4 computers; automated Blender videos
+- [ ] **AI Room:** Hermes Agent managing my 4 computers as a team of AI agents
+- [ ] Automated videos with Blender driven by AI
 - [ ] Central logs and alerts (e.g. Wazuh or Grafana + Loki)
 - [ ] AWS: one service on EC2 / S3 with Terraform, plus CI/CD

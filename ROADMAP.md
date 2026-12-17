@@ -1,10 +1,42 @@
-# Roadmap — what I am building next
+# Roadmap — building my AI Room
 
 This is the plan for my home lab and the projects that run on it.
 Each item says **what** I will build, **why**, and **how I will know it is done**.
 Status: ✅ done · 🔨 in progress · ⏳ planned.
 
 _Last updated: 2026-12-17_
+
+---
+
+## The big idea: an AI Room
+
+My 4 computers work like one small department of AI agents. Each machine has a job,
+one manager agent hands out the work, and every result is checked before it goes live.
+
+```
+                      ┌──────────────────────────┐
+     me ─────────────►│  Hermes Agent (manager)  │◄──── n8n (triggers, schedules, alerts)
+                      └────┬────────┬────────┬───┘
+                           │        │        │
+            ┌──────────────▼┐ ┌─────▼──────┐ ┌▼────────────────────┐
+            │ million       │ │ KERVER     │ │ Proxmox node        │
+            │ builder:      │ │ operator:  │ │ lab:                │
+            │ code, Blender │ │ deploy,    │ │ Kali, Windows 11,   │
+            │ videos (GPU)  │ │ websites   │ │ attack/defense VMs  │
+            └───────────────┘ └────────────┘ └─────────────────────┘
+                 Claude reviews every change · all admin access behind Zero Trust
+```
+
+| Status | AI Room item | Done when |
+|---|---|---|
+| ✅ | Claude as manager/reviewer, Gemini (Antigravity IDE) as builder | Every website change is built by one agent and reviewed by another |
+| 🔨 | **Hermes Agent** installed as the room's manager | Hermes can list the 4 computers and their status |
+| ⏳ | One worker agent per computer, each with a clear role | Hermes sends a job to a machine and gets a report back |
+| ⏳ | Shared task board (n8n + a simple queue) | Every job has an owner, a status and a log |
+| ⏳ | n8n workflows that start agents (webhook → task → report) | A form, a schedule or a message can start a job |
+| ⏳ | Automated videos: Blender (EEVEE on the RX 580) driven through Blender MCP | A text prompt becomes a rendered MP4 with no manual steps |
+| ⏳ | Security agent: watches logs and opens a ticket on anything odd | An attack from Kali shows up as an alert |
+| ⏳ | Guard rails: agents get least-privilege keys, no agent can deploy without review | A test agent is refused when it tries to skip review |
 
 ---
 
@@ -46,16 +78,7 @@ _Last updated: 2026-12-17_
 | ⏳ | Uptime checks and alerts to my phone (via n8n) | Know a site is down before a visitor does |
 | ⏳ | Detection exercises: attack from Kali, find it in the logs | Practise both red and blue team |
 
-## Phase 5 — AI operations ("the department")
-
-| Status | Item | Why |
-|---|---|---|
-| ✅ | Claude as manager/reviewer, Gemini (Antigravity IDE) as builder | Clear roles, every change reviewed |
-| 🔨 | **Hermes Agent** coordinating my 4 computers as one team | One manager agent hands out jobs to each machine |
-| ⏳ | n8n workflows that trigger agents (webhook → task → report) | Repeatable automation instead of manual steps |
-| ⏳ | Automated videos: Blender (EEVEE on the RX 580 GPU) driven through Blender MCP | Scripted scenes and renders without opening Blender by hand |
-
-## Phase 6 — Cloud (AWS)
+## Phase 5 — Cloud (AWS)
 
 | Status | Item | Why |
 |---|---|---|
