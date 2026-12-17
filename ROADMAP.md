@@ -97,6 +97,7 @@ n8n moves files and messages between them, and nothing ships until a second AI h
 | Status | Item | Why |
 |---|---|---|
 | 🔨 | Proxmox node on a wired link (switch near the modem) | The node lost its link (`NO-CARRIER`) on the long cable run |
+| ⏳ | Command flow million → KERVER → SHEEP: KERVER drives the Proxmox API with a limited token | One secure chain of command ([attack lab](docs/04-attack-lab.md)) |
 | ⏳ | Isolated lab network (separate bridge / VLAN) for attack practice | Kali never touches the home or production network |
 | ⏳ | Windows 11 VM in virt-manager | Practise Windows hardening, Active Directory basics and endpoint logs |
 | ⏳ | Vulnerable targets on Proxmox (e.g. Metasploitable, DVWA) | Safe, legal targets for Kali exercises |

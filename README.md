@@ -41,6 +41,7 @@ publishing, and AI agents that help me operate it all.
 | [`docs/03-ai-operations.md`](docs/03-ai-operations.md) | How AI agents build, review and deploy in this lab |
 | [`docker/n8n/`](docker/n8n) | n8n + cloudflared compose stack (secrets only in `.env`) |
 | [`docker/websites/`](docker/websites) | One container per website behind an nginx reverse proxy |
+| [`docs/04-attack-lab.md`](docs/04-attack-lab.md) | Attack lab: million → KERVER → SHEEP (Proxmox), Kali vs. target VMs |
 | [`ROADMAP.md`](ROADMAP.md) | What I am building next, phase by phase |
 
 ## Skills practised
