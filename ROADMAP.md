@@ -38,6 +38,38 @@ one manager agent hands out the work, and every result is checked before it goes
 | ⏳ | Security agent: watches logs and opens a ticket on anything odd | An attack from Kali shows up as an alert |
 | ⏳ | Guard rails: agents get least-privilege keys, no agent can deploy without review | A test agent is refused when it tries to skip review |
 
+## Projects where the AIs work together
+
+Several AI assistants, each with the job it does best. Hermes Agent hands out the work,
+n8n moves files and messages between them, and nothing ships until a second AI has reviewed it.
+
+| AI | Role in the room |
+|---|---|
+| **Claude** | Manager and reviewer: plans, writes specs, reviews code and security, runs Git and deploys |
+| **Gemini** (Antigravity IDE) | Builder: writes the code and the pages on the workstation |
+| **ChatGPT** | Second opinion and writer: copy, translations (ES/EN), brainstorming, test questions |
+| **Muse** (Meta AI) | Creative and research partner: ideas, image prompts, quick fact checks |
+| **Hermes Agent** | Orchestrator: splits a job into tasks, sends each to the right AI and machine, collects reports |
+| **n8n** | The wiring: webhooks, schedules, queues, alerts to my phone |
+
+### Build ideas (from easiest to hardest)
+
+| # | Project | How the AIs collaborate | What I learn |
+|---|---|---|---|
+| 1 | **Two-AI code review bot** | Gemini opens a pull request → n8n sends the diff to Claude and ChatGPT → both reviews are posted as comments → I merge | GitHub API, webhooks, prompt design |
+| 2 | **Bilingual content pipeline** | Claude writes the page in Spanish → ChatGPT translates to English → Claude checks the meaning → the site rebuilds | n8n flows, CI/CD |
+| 3 | **AI debate / second opinion** | One question goes to Claude, ChatGPT, Gemini and Muse at once → a summary shows where they agree and disagree | Comparing models, API costs, evaluation |
+| 4 | **Automated video studio** | Muse/ChatGPT write the idea and script → Claude turns it into a Blender scene plan → Blender MCP builds and renders on the RX 580 → n8n uploads the MP4 | Blender Python, MCP, GPU rendering |
+| 5 | **Security analyst team** | Kali attacks a lab VM → logs go to the SIEM → Claude explains the alert → ChatGPT writes the incident report → Hermes opens a ticket | Detection engineering, SIEM, incident response |
+| 6 | **Website factory** | A client form in n8n → Claude writes the spec → Gemini builds → Claude reviews → KERVER deploys to the spare container | Full DevOps loop, Docker, Zero Trust |
+| 7 | **Daily lab report** | Every morning Hermes asks each computer for its status → Claude summarises → n8n sends it to my phone | Monitoring, agents, scheduling |
+| 8 | **Model benchmark lab** | The same coding and math tasks go to every AI → scores are saved in a database → a dashboard compares them over time | Statistics, evaluation, dashboards |
+
+### Ground rules for the AI Room
+- Each AI gets its own API key with the smallest permissions it needs; keys live only in `.env` / a secrets manager.
+- One AI builds, a different AI reviews, and I approve anything that goes live.
+- Every job leaves a log: who did it, what changed, and the result.
+
 ---
 
 ## Phase 1 — Foundation (done)

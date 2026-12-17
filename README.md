@@ -66,5 +66,6 @@ The full plan, built around my **AI Room** (4 computers working as a team of AI 
 - [ ] Cloudflare Access in front of n8n and every admin tool
 - [ ] **AI Room:** Hermes Agent managing my 4 computers as a team of AI agents
 - [ ] Automated videos with Blender driven by AI
+- [ ] Multi-AI projects where Claude, Gemini, ChatGPT and Muse work together (8 ideas in the roadmap)
 - [ ] Central logs and alerts (e.g. Wazuh or Grafana + Loki)
 - [ ] AWS: one service on EC2 / S3 with Terraform, plus CI/CD
