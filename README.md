@@ -41,6 +41,7 @@ publishing, and AI agents that help me operate it all.
 | [`docs/03-ai-operations.md`](docs/03-ai-operations.md) | How AI agents build, review and deploy in this lab |
 | [`docker/n8n/`](docker/n8n) | n8n + cloudflared compose stack (secrets only in `.env`) |
 | [`docker/websites/`](docker/websites) | One container per website behind an nginx reverse proxy |
+| [`ROADMAP.md`](ROADMAP.md) | What I am building next, phase by phase |
 
 ## Skills practised
 
@@ -53,12 +54,16 @@ publishing, and AI agents that help me operate it all.
 
 ## Roadmap
 
+The full plan, phase by phase, is in **[ROADMAP.md](ROADMAP.md)**. Highlights:
+
 - [x] Debian server with Docker and Cloudflare Tunnel
 - [x] n8n self-hosted behind the tunnel
 - [x] Two production websites in separate containers, deployed from GitHub
 - [x] KVM on the workstation with a Kali Linux VM
+- [x] Proxmox web UI behind Cloudflare Access (Zero Trust login)
 - [ ] Proxmox node on a wired link (needs a switch near the modem)
 - [ ] Windows 11 VM in virt-manager
-- [ ] Cloudflare Access (login policy) in front of admin tools such as n8n
-- [ ] AWS: mirror one service on EC2 / S3 with Terraform
+- [ ] Cloudflare Access in front of n8n and every admin tool
+- [ ] Hermes Agent managing my 4 computers; automated Blender videos
 - [ ] Central logs and alerts (e.g. Wazuh or Grafana + Loki)
+- [ ] AWS: one service on EC2 / S3 with Terraform, plus CI/CD
